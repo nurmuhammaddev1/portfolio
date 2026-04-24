@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Portfolio — Full Stack Engineer</title>
+
+  <!-- ===================== FONTS ===================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <!-- ===================== ICONS ===================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- ===================== TAILWIND ===================== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#0f172a',
+            'charcoal-800': '#1e293b',
+            'charcoal-700': '#273348',
+            electric: '#00d4ff',
+            'electric-dim': '#00a8cc',
+            cyber: '#7c3aed',
+            slate200: '#e2e8f0',
+            slate400: '#94a3b8',
+            slate600: '#475569',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%':       { transform: 'translateY(-12px)' },
+            },
+            shimmer: {
+              '0%':   { backgroundPosition: '-200% center' },
+              '100%': { backgroundPosition:  '200% center' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ===================== GLOBAL STYLES ===================== -->
+  <style>
+    /* ---- Reset & Base ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ---- Noise texture overlay ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ---- Dot grid background ---- */
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(0,212,255,0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* ---- Glassmorphism ---- */
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    }
+
+    /* ---- Gradient text ---- */
+    .text-gradient {
+      background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 60%, #00d4ff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* ---- Electric glow ---- */
+    .glow-blue { box-shadow: 0 0 24px rgba(0, 212, 255, 0.35), 0 0 60px rgba(0, 212, 255, 0.12); }
+    .glow-purple { box-shadow: 0 0 24px rgba(124, 58, 237, 0.4), 0 0 60px rgba(124, 58, 237, 0.15); }
+    .text-glow { text-shadow: 0 0 24px rgba(0, 212, 255, 0.6); }
+
+    /* ---- Accent line ---- */
+    .accent-line {
+      display: inline-block;
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ---- Scroll reveal ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ---- Nav link hover ---- */
+    .nav-link {
+      position: relative;
+      color: #94a3b8;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #00d4ff; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ---- Hero typing cursor ---- */
+    .cursor-blink {
+      display: inline-block;
+      width: 3px; height: 1em;
+      background: #00d4ff;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ---- CTA Button primary ---- */
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+      text-decoration: none;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #7c3aed, #00d4ff);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,212,255,0.3); }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary > * { position: relative; z-index: 1; }
+
+    /* ---- CTA Button outline ---- */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: #00d4ff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: rgba(0, 212, 255, 0.08);
+      border-color: #00d4ff;
+      transform: translateY(-2px);
+    }
+
+    /* ---- Skill card ---- */
+    .skill-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(0, 212, 255, 0.08);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: default;
+      backdrop-filter: blur(8px);
+    }
+    .skill-card:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(0, 212, 255, 0.4);
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 20px 60px rgba(0, 212, 255, 0.12);
+    }
+    .skill-icon-wrap {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      transition: transform 0.3s;
+    }
+    .skill-card:hover .skill-icon-wrap { transform: scale(1.15) rotate(-3deg); }
+
+    /* ---- Project card ---- */
+    .project-card {
+      position: relative;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.06) 0%, rgba(124,58,237,0.06) 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: 1;
+    }
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(0, 212, 255, 0.25);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.1);
+    }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-img-wrap {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .project-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .project-img-placeholder { transform: scale(1.1); }
+
+    .project-badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ---- Timeline dot ---- */
+    .timeline-dot {
+      width: 12px; height: 12px;
+      background: #00d4ff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.2), 0 0 12px rgba(0,212,255,0.5);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* ---- Social icon ---- */
+    .social-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: #94a3b8;
+      font-size: 1rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .social-icon:hover {
+      color: #00d4ff;
+      border-color: rgba(0, 212, 255, 0.5);
+      background: rgba(0, 212, 255, 0.08);
+      transform: translateY(-3px);
+    }
+
+    /* ---- Scroll progress bar ---- */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+      z-index: 9999;
+      transition: width 0.1s;
+    }
+
+    /* ---- Floating orbs (decorative) ---- */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---- Section heading ---- */
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---- Contact input ---- */
+    .contact-input {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: #e2e8f0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    .contact-input:focus {
+      border-color: rgba(0, 212, 255, 0.5);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
+    }
+    .contact-input::placeholder { color: #475569; }
+
+    /* ---- Custom scrollbar ---- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.6); }
+
+    /* ---- Mobile menu ---- */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 998;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    #mobile-menu.open { display: flex; }
+    .mobile-nav-link {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-nav-link:hover { color: #00d4ff; }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================
+     SCROLL PROGRESS BAR
+====================================================== -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- =====================================================
+     MOBILE MENU OVERLAY
+====================================================== -->
+<div id="mobile-menu">
+  <a href="#hero"     class="mobile-nav-link" onclick="closeMobileMenu()">Bosh sahifa</a>
+  <a href="#about"    class="mobile-nav-link" onclick="closeMobileMenu()">Men haqimda</a>
+  <a href="#skills"   class="mobile-nav-link" onclick="closeMobileMenu()">Ko'nikmalar</a>
+  <a href="#projects" class="mobile-nav-link" onclick="closeMobileMenu()">Loyihalar</a>
+  <a href="#contact"  class="mobile-nav-link" onclick="closeMobileMenu()">Aloqa</a>
+</div>
+
+<!-- =====================================================
+     STICKY GLASSMORPHISM HEADER
+====================================================== -->
+<header id="navbar" class="glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo / Brand -->
+    <a href="#hero" class="font-display font-800 text-xl tracking-tight" style="text-decoration:none;">
+      <span class="text-gradient" style="font-family:'Syne',sans-serif;font-weight:800;">
+        &lt;Nurmuhammad Dev /&gt;
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#about"    class="nav-link">Men haqimda</a>
+      <a href="#skills"   class="nav-link">Ko'nikmalar</a>
+      <a href="#projects" class="nav-link">Loyihalar</a>
+      <a href="#experience" class="nav-link">Tajriba</a>
+      <a href="#contact"  class="nav-link">Aloqa</a>
+    </nav>
+
+    <!-- CTA + Burger -->
+    <div class="flex items-center gap-4">
+      <a href="#contact" class="hidden md:inline-flex btn-primary text-sm" style="padding:0.6rem 1.4rem;">
+        <i class="fa-regular fa-paper-plane"></i>
+        <span>Bog'lanish</span>
+      </a>
+      <!-- Hamburger button -->
+      <button id="menu-btn" onclick="toggleMobileMenu()" class="md:hidden text-slate400 hover:text-electric transition-colors" aria-label="Menyu">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<!-- =====================================================
+     HERO SECTION
+====================================================== -->
+<section id="hero" class="dot-grid relative min-h-screen flex items-center justify-center overflow-hidden" style="padding-top:80px;">
+
+  <!-- Decorative orbs -->
+  <div class="orb" style="width:500px;height:500px;background:rgba(0,212,255,0.07);top:-100px;right:-100px;"></div>
+  <div class="orb" style="width:400px;height:400px;background:rgba(124,58,237,0.09);bottom:-80px;left:-80px;"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+
+    <!-- Status badge -->
+    <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8"
+         style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);">
+      <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse-slow"></span>
+      <span class="text-sm text-slate400 font-body" style="font-size:0.82rem;letter-spacing:0.06em;">
+        Loyihalar uchun ochiq
+      </span>
+    </div>
+
+    <!-- Main heading -->
+    <h1 class="reveal reveal-delay-1 font-display font-extrabold leading-tight mb-6"
+        style="font-size:clamp(2.8rem,8vw,6rem);font-family:'Syne',sans-serif;line-height:1.05;">
+      Men &mdash;<br/>
+      <span class="text-gradient" id="typed-text">Full Stack Developer</span>
+      <span class="cursor-blink"></span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="reveal reveal-delay-2 text-slate400 mx-auto mb-10 leading-relaxed"
+       style="max-width:560px;font-size:1.1rem;font-weight:300;">
+      Zamonaviy veb ilovalar yarataman &mdash; foydalanuvchi tajribasini birinchi o'ringa qo'yib,
+      toza kod va yuqori unumdorlik bilan.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="reveal reveal-delay-3 flex flex-wrap items-center justify-center gap-4 mb-16">
+      <a href="#projects" class="btn-primary">
+        <i class="fa-solid fa-rocket"></i>
+        <span>Loyihalarni ko'rish</span>
+      </a>
+      <a href="#contact" class="btn-outline">
+        <i class="fa-regular fa-envelope"></i>
+        <span>Aloqaga chiqish</span>
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="reveal reveal-delay-4 grid grid-cols-3 gap-6 max-w-md mx-auto">
+      <div class="text-center">
+        <p class="font-display font-bold text-3xl text-gradient" style="font-family:'Syne',sans-serif;">3+</p>
+        <p class="text-slate400 text-xs uppercase tracking-widest mt-1">Yillik tajriba</p>
+      </div>
+      <div class="text-center" style="border-left:1px solid rgba(148,163,184,0.1);border-right:1px solid rgba(148,163,184,0.1);">
+        <p class="font-display font-bold text-3xl text-gradient" style="font-family:'Syne',sans-serif;">40+</p>
+        <p class="text-slate400 text-xs uppercase tracking-widest mt-1">Loyihalar</p>
+      </div>
+      <div class="text-center">
+        <p class="font-display font-bold text-3xl text-gradient" style="font-family:'Syne',sans-serif;">15+</p>
+        <p class="text-slate400 text-xs uppercase tracking-widest mt-1">Mijozlar</p>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float">
+      <p class="text-slate600 text-xs uppercase tracking-widest">Pastga o'tish</p>
+      <i class="fa-solid fa-chevron-down text-slate600 text-sm"></i>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     ABOUT SECTION
+====================================================== -->
+<section id="about" class="relative py-28 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Text -->
+      <div>
+        <p class="reveal section-tag"><i class="fa-solid fa-user-circle mr-2"></i>Men haqimda</p>
+        <div class="reveal accent-line"></div>
+        <h2 class="reveal reveal-delay-1 font-display font-bold mb-6 leading-tight"
+            style="font-size:clamp(2rem,4vw,3rem);font-family:'Syne',sans-serif;">
+          Kod yozaman,<br/>
+          <span class="text-gradient">muammolarni yechisman</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-slate400 leading-relaxed mb-6" style="font-size:1rem;">
+          Men Full Stack Developer sifatida frontend va backend texnologiyalarni uyg'unlikda qo'llagan holda
+          kompleks veb ilovalar yarataman. React, Next.js va Node.js ekotizimida chuqur tajribaga egaman.
+        </p>
+        <p class="reveal reveal-delay-3 text-slate400 leading-relaxed mb-8" style="font-size:1rem;">
+          Har bir loyihaga muhandislik nuqtai nazaridan yondashaman: toza arxitektura, testlar va
+          dokumentatsiya &mdash; bu mening ish tarzim.
+        </p>
+        <!-- Highlights -->
+        <div class="reveal reveal-delay-4 grid grid-cols-2 gap-4">
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 mt-0.5 rounded flex-shrink-0 flex items-center justify-center"
+                  style="background:rgba(0,212,255,0.15);">
+              <i class="fa-solid fa-check text-electric" style="font-size:0.6rem;"></i>
+            </span>
+            <span class="text-slate200 text-sm">Clean Code</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 mt-0.5 rounded flex-shrink-0 flex items-center justify-center"
+                  style="background:rgba(0,212,255,0.15);">
+              <i class="fa-solid fa-check text-electric" style="font-size:0.6rem;"></i>
+            </span>
+            <span class="text-slate200 text-sm">Agile / Scrum</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 mt-0.5 rounded flex-shrink-0 flex items-center justify-center"
+                  style="background:rgba(0,212,255,0.15);">
+              <i class="fa-solid fa-check text-electric" style="font-size:0.6rem;"></i>
+            </span>
+            <span class="text-slate200 text-sm">REST & GraphQL API</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 mt-0.5 rounded flex-shrink-0 flex items-center justify-center"
+                  style="background:rgba(0,212,255,0.15);">
+              <i class="fa-solid fa-check text-electric" style="font-size:0.6rem;"></i>
+            </span>
+            <span class="text-slate200 text-sm">CI/CD Pipeline</span>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-5 mt-8">
+          <a href="#" class="btn-outline" style="display:inline-flex;">
+            <i class="fa-solid fa-download"></i>
+            <span>CV ni yuklab olish</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Avatar placeholder + decorative card -->
+      <div class="reveal reveal-delay-2 relative flex justify-center">
+        <!-- Glow ring -->
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="w-72 h-72 rounded-full"
+               style="background:radial-gradient(circle,rgba(0,212,255,0.12) 0%,transparent 70%);"></div>
+        </div>
+        <!-- Avatar card -->
+        <div class="relative z-10 w-64 h-80 rounded-2xl overflow-hidden glow-blue"
+             style="border:1px solid rgba(0,212,255,0.2);">
+          <div class="w-full h-full flex flex-col items-center justify-center gap-4"
+               style="background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);">
+            <div class="w-24 h-24 rounded-full flex items-center justify-center"
+                 style="background:linear-gradient(135deg,#00d4ff,#7c3aed);">
+              <i class="fa-solid fa-user text-white text-4xl"></i>
+            </div>
+            <div class="text-center px-4">
+              <p class="font-display font-bold text-slate200 text-lg" style="font-family:'Syne',sans-serif;">
+                Ism Familiya
+              </p>
+              <p class="text-slate400 text-sm mt-1">Full Stack Developer</p>
+              <p class="text-electric text-xs mt-2 uppercase tracking-widest">Toshkent, O'zbekiston</p>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badge -->
+        <div class="absolute bottom-4 right-4 px-4 py-2 rounded-xl animate-float"
+             style="background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.3);">
+          <p class="text-cyber text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-code mr-1"></i>Dev
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     SKILLS SECTION
+====================================================== -->
+<section id="skills" class="py-28 relative" style="background:rgba(30,41,59,0.3);">
+  <div class="orb" style="width:350px;height:350px;background:rgba(124,58,237,0.06);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <p class="reveal section-tag"><i class="fa-solid fa-layer-group mr-2"></i>Texnologiyalar</p>
+      <div class="reveal flex justify-center"><div class="accent-line"></div></div>
+      <h2 class="reveal reveal-delay-1 font-display font-bold"
+          style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-family:'Syne',sans-serif;">
+        Ishlaydigan <span class="text-gradient">Stack</span>
+      </h2>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+
+      <!-- Frontend -->
+      <div class="reveal skill-card reveal-delay-1">
+        <div class="skill-icon-wrap" style="background:rgba(97,218,251,0.12);">
+          <i class="fa-brands fa-react" style="color:#61dafb;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">React</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-2">
+        <div class="skill-icon-wrap" style="background:rgba(0,0,0,0.3);">
+          <i class="fa-solid fa-n" style="color:#fff;font-size:1.5rem;font-weight:900;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">Next.js</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-3">
+        <div class="skill-icon-wrap" style="background:rgba(56,189,248,0.12);">
+          <i class="fa-solid fa-wind" style="color:#38bdf8;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">Tailwind CSS</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-4">
+        <div class="skill-icon-wrap" style="background:rgba(247,223,30,0.12);">
+          <i class="fa-brands fa-js" style="color:#f7df1e;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">JavaScript</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-5">
+        <div class="skill-icon-wrap" style="background:rgba(49,120,198,0.12);">
+          <i class="fa-solid fa-t" style="color:#3178c6;font-size:1.4rem;font-weight:800;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">TypeScript</span>
+      </div>
+
+      <!-- Backend -->
+      <div class="reveal skill-card reveal-delay-1">
+        <div class="skill-icon-wrap" style="background:rgba(104,211,145,0.12);">
+          <i class="fa-brands fa-node-js" style="color:#68d391;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">Node.js</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-2">
+        <div class="skill-icon-wrap" style="background:rgba(245,130,32,0.12);">
+          <i class="fa-solid fa-server" style="color:#f58220;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">Express.js</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-3">
+        <div class="skill-icon-wrap" style="background:rgba(77,164,214,0.12);">
+          <i class="fa-solid fa-database" style="color:#4da6d4;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">PostgreSQL</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-4">
+        <div class="skill-icon-wrap" style="background:rgba(87,169,100,0.12);">
+          <i class="fa-solid fa-leaf" style="color:#57a964;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">MongoDB</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-5">
+        <div class="skill-icon-wrap" style="background:rgba(220,53,69,0.12);">
+          <i class="fa-solid fa-bolt" style="color:#dc3545;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">Redis</span>
+      </div>
+
+      <!-- DevOps / Tools -->
+      <div class="reveal skill-card reveal-delay-1">
+        <div class="skill-icon-wrap" style="background:rgba(29,161,242,0.12);">
+          <i class="fa-brands fa-docker" style="color:#1da1f2;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">Docker</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-2">
+        <div class="skill-icon-wrap" style="background:rgba(241,80,47,0.12);">
+          <i class="fa-brands fa-git-alt" style="color:#f1502f;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">Git</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-3">
+        <div class="skill-icon-wrap" style="background:rgba(255,153,0,0.12);">
+          <i class="fa-brands fa-aws" style="color:#ff9900;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">AWS</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-4">
+        <div class="skill-icon-wrap" style="background:rgba(230,230,230,0.08);">
+          <i class="fa-brands fa-github" style="color:#e2e8f0;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">GitHub</span>
+      </div>
+
+      <div class="reveal skill-card reveal-delay-5">
+        <div class="skill-icon-wrap" style="background:rgba(10,186,181,0.12);">
+          <i class="fa-solid fa-puzzle-piece" style="color:#0abab5;"></i>
+        </div>
+        <span class="text-slate200 text-sm font-medium">REST API</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     PROJECTS SECTION
+====================================================== -->
+<section id="projects" class="py-28 relative overflow-hidden">
+  <div class="orb" style="width:400px;height:400px;background:rgba(0,212,255,0.05);top:-60px;right:-60px;"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+
+    <!-- Heading -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+      <div>
+        <p class="reveal section-tag"><i class="fa-solid fa-folder-open mr-2"></i>Portfolio</p>
+        <div class="reveal"><div class="accent-line"></div></div>
+        <h2 class="reveal reveal-delay-1 font-display font-bold leading-tight"
+            style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-family:'Syne',sans-serif;">
+          Tanlab olingan <span class="text-gradient">Loyihalar</span>
+        </h2>
+      </div>
+      <a href="#" class="reveal reveal-delay-2 btn-outline" style="flex-shrink:0;">
+        <i class="fa-brands fa-github"></i>
+        <span>Barchasini ko'rish</span>
+      </a>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Project 1 -->
+      <div class="reveal project-card">
+        <div class="project-img-wrap">
+          <div class="project-img-placeholder"
+               style="background:linear-gradient(135deg,#0f2040 0%,#001a3a 100%);">
+            <i class="fa-solid fa-cart-shopping" style="color:#00d4ff;font-size:3.5rem;opacity:0.7;"></i>
+          </div>
+        </div>
+        <div class="relative z-10 p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="project-badge text-electric" style="background:rgba(0,212,255,0.1);">E-Commerce</span>
+            <div class="flex gap-2">
+              <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate400 hover:text-electric transition-colors"
+                 style="background:rgba(148,163,184,0.08);" title="GitHub">
+                <i class="fa-brands fa-github text-sm"></i>
+              </a>
+              <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate400 hover:text-electric transition-colors"
+                 style="background:rgba(148,163,184,0.08);" title="Live demo">
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="font-display font-bold text-slate200 text-lg mb-2" style="font-family:'Syne',sans-serif;">
+            ShopFlow Platform
+          </h3>
+          <p class="text-slate400 text-sm leading-relaxed mb-4">
+            To'liq funksiyali e-commerce platforma. To'lov tizimi, real-time inventar va admin panel bilan.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(97,218,251,0.1);color:#61dafb;">React</span>
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(104,211,145,0.1);color:#68d391;">Node.js</span>
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(77,164,214,0.1);color:#4da6d4;">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="reveal reveal-delay-1 project-card">
+        <div class="project-img-wrap">
+          <div class="project-img-placeholder"
+               style="background:linear-gradient(135deg,#1a0a30 0%,#0d0520 100%);">
+            <i class="fa-solid fa-chart-line" style="color:#7c3aed;font-size:3.5rem;opacity:0.7;"></i>
+          </div>
+        </div>
+        <div class="relative z-10 p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="project-badge" style="background:rgba(124,58,237,0.1);color:#a78bfa;">Dashboard</span>
+            <div class="flex gap-2">
+              <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate400 hover:text-cyber transition-colors"
+                 style="background:rgba(148,163,184,0.08);">
+                <i class="fa-brands fa-github text-sm"></i>
+              </a>
+              <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate400 hover:text-cyber transition-colors"
+                 style="background:rgba(148,163,184,0.08);">
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="font-display font-bold text-slate200 text-lg mb-2" style="font-family:'Syne',sans-serif;">
+            Analytics Dashboard
+          </h3>
+          <p class="text-slate400 text-sm leading-relaxed mb-4">
+            Real-time ma'lumotlarni vizualizatsiya qiluvchi boshqaruv paneli. Websocket va interaktiv grafiklar.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(0,0,0,0.3);color:#e2e8f0;">Next.js</span>
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(247,223,30,0.1);color:#f7df1e;">Chart.js</span>
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(220,53,69,0.1);color:#fc8181;">Redis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="reveal reveal-delay-2 project-card">
+        <div class="project-img-wrap">
+          <div class="project-img-placeholder"
+               style="background:linear-gradient(135deg,#0a2010 0%,#051510 100%);">
+            <i class="fa-solid fa-comments" style="color:#68d391;font-size:3.5rem;opacity:0.7;"></i>
+          </div>
+        </div>
+        <div class="relative z-10 p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="project-badge" style="background:rgba(104,211,145,0.1);color:#68d391;">Real-time</span>
+            <div class="flex gap-2">
+              <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate400 hover:text-green-400 transition-colors"
+                 style="background:rgba(148,163,184,0.08);">
+                <i class="fa-brands fa-github text-sm"></i>
+              </a>
+              <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate400 hover:text-green-400 transition-colors"
+                 style="background:rgba(148,163,184,0.08);">
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="font-display font-bold text-slate200 text-lg mb-2" style="font-family:'Syne',sans-serif;">
+            ChatSphere
+          </h3>
+          <p class="text-slate400 text-sm leading-relaxed mb-4">
+            End-to-end shifrlangan real-time chat ilovasi. Guruhlar, fayllar va video qo'ng'iroqlar bilan.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(97,218,251,0.1);color:#61dafb;">React</span>
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(104,211,145,0.1);color:#68d391;">Socket.io</span>
+            <span class="text-xs px-2 py-1 rounded" style="background:rgba(87,169,100,0.1);color:#57a964;">MongoDB</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     EXPERIENCE / TIMELINE SECTION
+====================================================== -->
+<section id="experience" class="py-28 relative" style="background:rgba(30,41,59,0.25);">
+  <div class="max-w-4xl mx-auto px-6">
+
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <p class="reveal section-tag"><i class="fa-solid fa-briefcase mr-2"></i>Karyera</p>
+      <div class="reveal flex justify-center"><div class="accent-line"></div></div>
+      <h2 class="reveal reveal-delay-1 font-display font-bold"
+          style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-family:'Syne',sans-serif;">
+        Ish <span class="text-gradient">Tajribasi</span>
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <!-- Vertical line -->
+      <div class="absolute left-6 top-0 bottom-0 w-px" style="background:linear-gradient(180deg,#00d4ff,rgba(0,212,255,0.05));"></div>
+
+      <div class="space-y-10">
+
+        <!-- Item 1 -->
+        <div class="reveal pl-16 relative">
+          <div class="timeline-dot absolute left-[18px] top-[6px]"></div>
+          <div class="p-6 rounded-xl" style="background:rgba(30,41,59,0.6);border:1px solid rgba(0,212,255,0.08);">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-display font-bold text-slate200 text-lg" style="font-family:'Syne',sans-serif;">
+                Senior Frontend Developer
+              </h3>
+              <span class="text-xs px-3 py-1 rounded-full text-electric" style="background:rgba(0,212,255,0.1);">
+                2023 &mdash; Hozir
+              </span>
+            </div>
+            <p class="text-electric text-sm font-medium mb-3">
+              <i class="fa-solid fa-building mr-2 opacity-60"></i>TechCorp Solutions
+            </p>
+            <p class="text-slate400 text-sm leading-relaxed">
+              React va Next.js asosida enterprise darajadagi ilovalar ishlab chiqish.
+              Jamoa bilan kod review va arxitektura qarorlari qabul qilish.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="reveal reveal-delay-1 pl-16 relative">
+          <div class="timeline-dot absolute left-[18px] top-[6px]" style="background:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,0.2),0 0 12px rgba(124,58,237,0.5);"></div>
+          <div class="p-6 rounded-xl" style="background:rgba(30,41,59,0.6);border:1px solid rgba(124,58,237,0.08);">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-display font-bold text-slate200 text-lg" style="font-family:'Syne',sans-serif;">
+                Full Stack Developer
+              </h3>
+              <span class="text-xs px-3 py-1 rounded-full text-cyber" style="background:rgba(124,58,237,0.1);">
+                2021 &mdash; 2023
+              </span>
+            </div>
+            <p class="text-cyber text-sm font-medium mb-3">
+              <i class="fa-solid fa-building mr-2 opacity-60"></i>Digital Agency Uzbekistan
+            </p>
+            <p class="text-slate400 text-sm leading-relaxed">
+              Node.js backend va React frontend yordamida mijozlar uchun veb ilovalar yaratish.
+              15+ loyihani muvaffaqiyatli yetkazib berish.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="reveal reveal-delay-2 pl-16 relative">
+          <div class="timeline-dot absolute left-[18px] top-[6px]" style="background:#475569;box-shadow:0 0 0 3px rgba(71,85,105,0.2);"></div>
+          <div class="p-6 rounded-xl" style="background:rgba(30,41,59,0.6);border:1px solid rgba(148,163,184,0.06);">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-display font-bold text-slate200 text-lg" style="font-family:'Syne',sans-serif;">
+                Junior Developer
+              </h3>
+              <span class="text-xs px-3 py-1 rounded-full text-slate400" style="background:rgba(148,163,184,0.08);">
+                2020 &mdash; 2021
+              </span>
+            </div>
+            <p class="text-slate400 text-sm font-medium mb-3">
+              <i class="fa-solid fa-building mr-2 opacity-60"></i>StartUp Lab
+            </p>
+            <p class="text-slate400 text-sm leading-relaxed">
+              Veb saytlar va kichik ilovalar yaratish. HTML, CSS va JavaScript asoslarini amaliyotda mustahkamlash.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     CONTACT SECTION
+====================================================== -->
+<section id="contact" class="py-28 relative overflow-hidden">
+  <div class="orb" style="width:500px;height:500px;background:rgba(0,212,255,0.04);bottom:-150px;right:-150px;"></div>
+  <div class="orb" style="width:300px;height:300px;background:rgba(124,58,237,0.07);top:-80px;left:-80px;"></div>
+
+  <div class="max-w-4xl mx-auto px-6 relative z-10">
+
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <p class="reveal section-tag"><i class="fa-solid fa-paper-plane mr-2"></i>Aloqa</p>
+      <div class="reveal flex justify-center"><div class="accent-line"></div></div>
+      <h2 class="reveal reveal-delay-1 font-display font-bold mb-4"
+          style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-family:'Syne',sans-serif;">
+        Birgalikda <span class="text-gradient">ishlaylik</span>
+      </h2>
+      <p class="reveal reveal-delay-2 text-slate400 mx-auto" style="max-width:480px;font-size:1rem;">
+        Yangi loyiha, hamkorlik yoki shunchaki salomlashishni istasangiz &mdash; men har doim ochiqman.
+      </p>
+    </div>
+
+    <!-- Contact grid -->
+    <div class="grid md:grid-cols-2 gap-10">
+
+      <!-- Left: Form -->
+      <div class="reveal reveal-delay-1">
+        <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-slate400 text-sm mb-2">
+              <i class="fa-regular fa-user mr-2"></i>Ismingiz
+            </label>
+            <input type="text" placeholder="Ism Familiya" class="contact-input" required />
+          </div>
+          <div>
+            <label class="block text-slate400 text-sm mb-2">
+              <i class="fa-regular fa-envelope mr-2"></i>Email
+            </label>
+            <input type="email" placeholder="email@domain.com" class="contact-input" required />
+          </div>
+          <div>
+            <label class="block text-slate400 text-sm mb-2">
+              <i class="fa-regular fa-message mr-2"></i>Xabar
+            </label>
+            <textarea rows="4" placeholder="Loyiha haqida gapirib bering..." class="contact-input" style="resize:vertical;" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full justify-center" style="width:100%;justify-content:center;">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Yuborish</span>
+          </button>
+          <p id="form-success" class="text-green-400 text-sm text-center hidden">
+            <i class="fa-solid fa-circle-check mr-2"></i>Xabar muvaffaqiyatli yuborildi!
+          </p>
+        </form>
+      </div>
+
+      <!-- Right: Contact info -->
+      <div class="reveal reveal-delay-2 space-y-6">
+        <div class="p-5 rounded-xl" style="background:rgba(30,41,59,0.5);border:1px solid rgba(0,212,255,0.08);">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background:rgba(0,212,255,0.12);">
+              <i class="fa-regular fa-envelope text-electric"></i>
+            </div>
+            <div>
+              <p class="text-slate400 text-xs uppercase tracking-wider mb-1">Email</p>
+              <a href="mailto:hello@developer.uz" class="text-slate200 text-sm hover:text-electric transition-colors">
+                hello@developer.uz
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl" style="background:rgba(30,41,59,0.5);border:1px solid rgba(0,212,255,0.08);">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background:rgba(0,212,255,0.12);">
+              <i class="fa-brands fa-telegram text-electric"></i>
+            </div>
+            <div>
+              <p class="text-slate400 text-xs uppercase tracking-wider mb-1">Telegram</p>
+              <a href="#" class="text-slate200 text-sm hover:text-electric transition-colors">@devname</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl" style="background:rgba(30,41,59,0.5);border:1px solid rgba(0,212,255,0.08);">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background:rgba(0,212,255,0.12);">
+              <i class="fa-solid fa-location-dot text-electric"></i>
+            </div>
+            <div>
+              <p class="text-slate400 text-xs uppercase tracking-wider mb-1">Joylashuv</p>
+              <p class="text-slate200 text-sm">Toshkent, O'zbekiston</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Availability note -->
+        <div class="p-4 rounded-xl flex items-center gap-3"
+             style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse-slow flex-shrink-0"></span>
+          <p class="text-green-400 text-sm">Hozirda yangi loyihalar uchun ochiqman</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+<footer style="background:rgba(8,14,30,0.95);border-top:1px solid rgba(148,163,184,0.07);">
+  <div class="max-w-6xl mx-auto px-6 py-12">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+      <!-- Brand -->
+      <div class="text-center md:text-left">
+        <a href="#hero" class="font-display font-extrabold text-2xl text-gradient"
+           style="font-family:'Syne',sans-serif;text-decoration:none;">&lt;DevName /&gt;</a>
+        <p class="text-slate600 text-sm mt-2">Full Stack Developer &bull; Toshkent, O'zbekiston</p>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="flex items-center gap-3">
+        <a href="#" class="social-icon" title="GitHub" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="#" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="social-icon" title="Telegram" aria-label="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <a href="#" class="social-icon" title="Twitter / X" aria-label="Twitter">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="mailto:hello@developer.uz" class="social-icon" title="Email" aria-label="Email">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="my-8" style="height:1px;background:linear-gradient(90deg,transparent,rgba(148,163,184,0.1),transparent);"></div>
+
+    <!-- Bottom row -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
+      <p class="text-slate600 text-sm">
+        &copy; 2024 DevName. Barcha huquqlar himoyalangan.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-slate600 hover:text-slate400 text-sm transition-colors">Maxfiylik</a>
+        <a href="#" class="text-slate600 hover:text-slate400 text-sm transition-colors">Shartlar</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+<script>
+  // ---- Scroll Progress Bar ----
+  window.addEventListener('scroll', () => {
+    const scrollTop    = window.scrollY;
+    const docHeight    = document.body.scrollHeight - window.innerHeight;
+    const progress     = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  // ---- Sticky Header shadow on scroll ----
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.style.boxShadow = '0 8px 40px rgba(0,0,0,0.4)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  // ---- Mobile menu ----
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn  = document.getElementById('menu-btn');
+    const isOpen = menu.classList.contains('open');
+    menu.classList.toggle('open');
+    btn.innerHTML = isOpen
+      ? '<i class="fa-solid fa-bars text-xl"></i>'
+      : '<i class="fa-solid fa-xmark text-xl"></i>';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('menu-btn').innerHTML = '<i class="fa-solid fa-bars text-xl"></i>';
+  }
+
+  // ---- Scroll Reveal (IntersectionObserver) ----
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ---- Hero Typing effect ----
+  const phrases = [
+    'Full Stack Developer',
+    'React Specialist',
+    'Node.js Engineer',
+    'UI/UX Enthusiast',
+    'Problem Solver',
+  ];
+  let phraseIdx = 0;
+  let charIdx   = 0;
+  let deleting  = false;
+  const typedEl = document.getElementById('typed-text');
+
+  function typeLoop() {
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+      typedEl.textContent = current.slice(0, ++charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(typeLoop, 2200);
+        return;
+      }
+    } else {
+      typedEl.textContent = current.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting   = false;
+        phraseIdx  = (phraseIdx + 1) % phrases.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 55 : 80);
+  }
+  setTimeout(typeLoop, 900);
+
+  // ---- Contact form (demo) ----
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Yuborilmoqda...</span>';
+    btn.disabled  = true;
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Yuborildi!</span>';
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Yuborish</span>';
+        btn.disabled  = false;
+        document.getElementById('form-success').classList.add('hidden');
+      }, 3500);
+    }, 1500);
+  }
+
+  // ---- Active nav highlight on scroll ----
+  const sections  = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? '#00d4ff' : '';
+    });
+  });
+</script>
+</body>
+</html>
